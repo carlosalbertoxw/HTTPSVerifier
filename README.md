@@ -63,7 +63,8 @@ Translations live in the `_locales/<lang>/messages.json` files. To add a new lan
 | `scripts/build.mjs` | Builds the Chrome Web Store ZIP. |
 | `scripts/screenshots.mjs` / `scripts/release-notes.mjs` | Store screenshots and GitHub release notes. |
 | `store-assets/` | Chrome Web Store screenshots and listing descriptions (not part of the packaged extension). |
-| `.github/` | CI, CodeQL and Dependabot configuration. |
+| `_config.yml` | GitHub Pages configuration: publishes the Markdown documents, including the privacy policy, at https://carlosalbertoxw.com/HTTPSVerifier/. |
+| `.github/` | CI, CodeQL, Dependabot and its auto-merge workflow, and the pull request template. |
 
 ## Development
 
@@ -106,7 +107,7 @@ The page is served from `http://localhost:8080` and loads its resources from a s
 
 Check it both ways: the notification shown when the page loads, and **Check this page now** in the popup. Reloading the tab must not notify again; the "another URL" link on the page must.
 
-http://localhost:8080/large has 6,000 HTTP links and 4,000 HTTPS links. The popup must report 5,000 links and say that only the first 5,000 addresses of each kind were checked. The e2e test also logs how long the check of this page takes.
+http://localhost:8080/large has 6,000 HTTP links and 4,000 HTTPS links. The popup must report 5,000 links and say that only the first 5,000 addresses of each kind were checked. The e2e test also logs how long the check of this page takes, and fails if it takes 500 ms or more (it takes under 100 ms in CI).
 
 For HTTPS pages with mixed content, use the public pages of [badssl.com](https://badssl.com/), for example https://mixed.badssl.com/ (image), https://mixed-script.badssl.com/ (script), https://mixed-form.badssl.com/ (form) and https://very.badssl.com/ (several kinds), and http://http.badssl.com/ for a page that is not served over HTTPS.
 
