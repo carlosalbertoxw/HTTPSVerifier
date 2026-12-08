@@ -53,7 +53,8 @@ the merge.
 
 ## Commits and branches
 
-- Work on a branch and open a pull request against `master`.
+- Work on a branch and open a pull request against `master`. Its template
+  turns "What a change needs" into a checklist.
 - One topic per commit, written in English, using
   [Conventional Commits](https://www.conventionalcommits.org/):
   `feat: detect insecure form actions`, `fix: ...`, `docs: ...`, `chore: ...`.
@@ -65,9 +66,13 @@ the merge.
 ## Releasing (maintainer)
 
 1. Move the `Unreleased` entries in `CHANGELOG.md` to the new version.
-2. Bump `version` in **both** `manifest.json` and `package.json`.
-3. Commit, then tag and push: `git tag v1.4.0 && git push origin master v1.4.0`.
-4. CI checks that the tag matches the manifest and attaches the ZIP to a GitHub
+2. Bump the version in `manifest.json`, `package.json` and `package-lock.json`
+   (`npm version 1.6.0 --no-git-tag-version` updates the last two).
+3. Commit (`chore(release): 1.6.0`) on a branch and open a pull request:
+   `master` only accepts changes whose required checks passed.
+4. Once it is merged, tag the merged commit and push only the tag:
+   `git checkout master && git pull && git tag v1.6.0 && git push origin v1.6.0`.
+5. CI checks that the tag matches the manifest and attaches the ZIP to a GitHub
    release, with a build provenance attestation. Verify it with
    `gh attestation verify` and upload that ZIP to the Chrome Web Store (see the
    README).

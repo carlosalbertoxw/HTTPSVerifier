@@ -14,6 +14,10 @@ All notable changes to this project are documented here. The format is based on
 - Merging into `master` requires the CI `check` and `package` jobs and both
   CodeQL analyses (`javascript-typescript` and `actions`) to pass. The `e2e`
   job still reports without blocking.
+- Pull requests start from a template with the checklist of what a change
+  needs (see CONTRIBUTING.md).
+- The e2e test fails when checking the test page with 10,000 links takes
+  500 ms or more.
 
 ## [1.5.0] - 2026-10-10
 

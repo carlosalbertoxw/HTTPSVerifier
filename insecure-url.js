@@ -2,7 +2,7 @@
 // unit tests.
 
 // Kinds of URL collected from a page, in the order they are reported.
-export const URL_KINDS = ["resources", "forms", "links"];
+const URL_KINDS = ["resources", "forms", "links"];
 
 // At most this many URLs of each kind are collected from each frame, so a
 // page with a huge number of links cannot make every check slow. Reaching it
@@ -24,10 +24,6 @@ function parseInsecureUrl(value, baseUri) {
     // Not a resolvable URL.
     return null;
   }
-}
-
-export function isInsecureUrl(value, baseUri) {
-  return parseInsecureUrl(value, baseUri) !== null;
 }
 
 // Extracts the URLs of a srcset attribute ("small.png 1x, large.png 2x").

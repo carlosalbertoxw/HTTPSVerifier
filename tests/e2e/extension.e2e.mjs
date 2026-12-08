@@ -15,6 +15,11 @@ import { listFiles, PACKAGE_ENTRIES } from "../../scripts/build.mjs";
 import { MAX_URLS_PER_KIND } from "../../insecure-url.js";
 import { EXPECTED, LARGE_PAGE, PAGE, startServers } from "../manual/server.mjs";
 
+// Checking /large (10,000 links) took 53-94 ms in CI in December 2026, and
+// about 2 s before 1.5.0. Five times the slowest run: a regression like the
+// one fixed in 1.5.0 fails, a slow CI runner does not.
+const LARGE_PAGE_BUDGET_MS = 500;
+
 const ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../.."
@@ -177,6 +182,10 @@ test("a very large page is checked up to the limit", async (t) => {
           "of each kind were checked.",
       ],
     }
+  );
+  assert.ok(
+    milliseconds < LARGE_PAGE_BUDGET_MS,
+    `the check took ${milliseconds} ms, the budget is ${LARGE_PAGE_BUDGET_MS} ms`
   );
   await page.close();
 });
